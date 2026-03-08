@@ -1,0 +1,128 @@
+{
+  "exam": {
+    "title": "Health Assessment (Theory)",
+    "subtitle": "Final Exam — Spring 2025",
+    "password": "2005",
+    "total_time_seconds": 18600,
+    "video_file": null
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "sequential_number": 1,
+      "question_type": "mcq",
+      "topic": "Vital Signs",
+      "lecture_name": "Lecture 3",
+      "page_number": 12,
+      "question_text": "Which is a normal adult resting heart rate?",
+      "highlight_terms": ["normal adult", "heart rate"],
+      "options": {
+        "A": "40–50 bpm",
+        "B": "60–100 bpm",
+        "C": "110 bpm",
+        "D": "150 bpm"
+      },
+      "correct_answer": "B",
+      "explanation_egyptian": "المعدل الطبيعي لضربات القلب عند البالغين في حالة الراحة هو من 60 إلى 100 نبضة في الدقيقة. أي شيء أقل من 60 يسمى bradycardia، وأي شيء أعلى من 100 يسمى tachycardia.",
+      "image": false
+    },
+    {
+      "id": "q2",
+      "sequential_number": 2,
+      "question_type": "mcq",
+      "topic": "Blood Pressure",
+      "lecture_name": "Lecture 3",
+      "page_number": 15,
+      "question_text": "What is the normal range for adult blood pressure?",
+      "highlight_terms": ["normal range", "blood pressure"],
+      "options": {
+        "A": "90/60 mmHg",
+        "B": "120/80 mmHg",
+        "C": "140/90 mmHg",
+        "D": "160/100 mmHg"
+      },
+      "correct_answer": "B",
+      "explanation_egyptian": "ضغط الدم الطبيعي عند البالغين هو أقل من 120/80 mmHg. الـ 120 هي الضغط الانقباضي (systolic) والـ 80 هي الضغط الانبساطي (diastolic).",
+      "image": false
+    },
+    {
+      "id": "q3",
+      "sequential_number": 3,
+      "question_type": "mcq",
+      "topic": "Physical Examination",
+      "lecture_name": "Lecture 4",
+      "page_number": 8,
+      "question_text": "Which technique is used to assess the abdomen?",
+      "highlight_terms": ["technique", "abdomen"],
+      "options": {
+        "A": "Percussion",
+        "B": "Palpation",
+        "C": "Auscultation",
+        "D": "All of the above"
+      },
+      "correct_answer": "D",
+      "explanation_egyptian": "فحص البطن يتطلب استخدام جميع التقنيات: النقر (percussion) للكشف عن الغازات والسوائل، اللمس (palpation) للكشف عن الكتل والألم، والسماعة (auscultation) للاستماع إلى أصوات الأمعاء.",
+      "image": false
+    },
+    {
+      "id": "q4",
+      "sequential_number": 4,
+      "question_type": "essay",
+      "topic": "Health Assessment Basics",
+      "lecture_name": "Introduction on health assessment 1",
+      "page_number": 8,
+      "question_text": "Define health assessment and list four purposes of performing a health assessment.",
+      "highlight_terms": ["health assessment", "purposes"],
+      "options": {},
+      "correct_answer": "",
+      "expected_points": [
+        "Definition of health assessment",
+        "Identify actual/potential health problems",
+        "Establish baseline data",
+        "Plan/guide nursing care (nursing process)"
+      ],
+      "explanation_egyptian": "تعالى نفهم مع بعض يعني إيه health assessment (تقييم الصحة) وليه بنعمله. الـ health assessment هو عملية شاملة بتتم عشان نجمع معلومات عن الحالة الصحية للمريض، سواء عن طريق التاريخ المرضي (medical history) أو الفحص السريري (physical examination) أو الاختبارات المعملية (laboratory tests).<br><br>الأربع أهداف الرئيسية هي:<br>1. Identify actual/potential health problems - تحديد المشاكل الصحية الحالية أو المحتملة<br>2. Establish baseline data - تأسيس بيانات أساسية للمقارنة المستقبلية<br>3. Plan nursing care - تخطيط الرعاية التمريضية<br>4. Evaluate response to treatment - تقييم الاستجابة للعلاج",
+      "image": false
+    },
+    {
+      "id": "q5",
+      "sequential_number": 5,
+      "question_type": "mcq",
+      "topic": "Respiratory System",
+      "lecture_name": "Lecture 5",
+      "page_number": 22,
+      "question_text": "What is the normal respiratory rate for an adult at rest?",
+      "highlight_terms": ["respiratory rate", "adult"],
+      "options": {
+        "A": "8–12 breaths/min",
+        "B": "12–20 breaths/min",
+        "C": "20–30 breaths/min",
+        "D": "30–40 breaths/min"
+      },
+      "correct_answer": "B",
+      "explanation_egyptian": "معدل التنفس الطبيعي عند البالغين في حالة الراحة هو 12-20 مرة في الدقيقة. أقل من 12 يسمى bradypnea، وأكثر من 20 يسمى tachypnea.",
+      "image": false
+    },
+    {
+      "id": "q6",
+      "sequential_number": 6,
+      "question_type": "essay",
+      "topic": "Nursing Process",
+      "lecture_name": "Lecture 2",
+      "page_number": 10,
+      "question_text": "List the five steps of the nursing process and briefly describe each step.",
+      "highlight_terms": ["nursing process", "five steps"],
+      "options": {},
+      "correct_answer": "",
+      "expected_points": [
+        "Assessment - collecting data",
+        "Diagnosis - identifying health problems",
+        "Planning - setting goals and interventions",
+        "Implementation - carrying out the plan",
+        "Evaluation - assessing outcomes"
+      ],
+      "explanation_egyptian": "الـ Nursing Process هو إطار عمل منظم بيتبعه الممرضين عشان يقدموا رعاية شاملة للمرضى. الخطوات الخمس هي:<br><br>1. <b>Assessment (التقييم)</b>: جمع المعلومات عن المريض من مصادر مختلفة<br>2. <b>Diagnosis (التشخيص)</b>: تحديد المشاكل الصحية بناءً على البيانات المجمعة<br>3. <b>Planning (التخطيط)</b>: وضع أهداف وتحديد التدخلات اللازمة<br>4. <b>Implementation (التنفيذ)</b>: تنفيذ الخطة المحددة<br>5. <b>Evaluation (التقييم)</b: تقييم مدى تحقق الأهداف ومدى فعالية التدخلات",
+      "image": false
+    }
+  ]
+}

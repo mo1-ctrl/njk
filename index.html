@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Medical Quiz Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f3f3;
+    --panel:#ffffff;
+    --border:#d9d9d9;
+    --muted:#6b7280;
+    --link:#2a79b9;
+    --qbg:#e7f3f6;
+    --btn:#0b6aa2;
+    --btn2:#e9ecef;
+    --btnText:#ffffff;
+    --hl:#ffe680;
+
+    --proBg1:#0b1020;
+    --proBg2:#09111f;
+    --proStroke: rgba(255,255,255,.14);
+    --proText: rgba(255,255,255,.92);
+    --proMuted: rgba(255,255,255,.70);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif; background:var(--bg); color:#111;}
+  
+  /* Login Screen Styles */
+  .loginStage{
+    min-height:100vh;
+    background: radial-gradient(1000px 600px at 20% 0%, rgba(99,102,241,.35), transparent 55%),
+                radial-gradient(900px 600px at 95% 10%, rgba(34,197,94,.20), transparent 55%),
+                radial-gradient(900px 700px at 30% 110%, rgba(245,158,11,.18), transparent 55%),
+                linear-gradient(180deg, var(--proBg1), var(--proBg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 14px 44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .loginStage::before{
+    content:'';
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle, rgba(99,102,241,.2) 0%, transparent 70%);
+    border-radius:50%;
+    top:-200px;
+    left:-200px;
+    animation:float 8s ease-in-out infinite;
+  }
+  .loginStage::after{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle, rgba(34,197,94,.15) 0%, transparent 70%);
+    border-radius:50%;
+    bottom:-100px;
+    right:-100px;
+    animation:float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(30px,-30px) scale(1.1);}
+  }
+  .loginCard{
+    width:min(480px,90vw);
+    border:1px solid var(--proStroke);
+    background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+    backdrop-filter:blur(24px);
+    border-radius:22px;
+    box-shadow:0 24px 90px rgba(0,0,0,.45);
+    overflow:hidden;
+    color:var(--proText);
+    position:relative;
+    z-index:1;
+    animation:fadeSlideUp .6s ease;
+  }
+  @keyframes fadeSlideUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-10px)}
+    40%{transform:translateX(10px)}
+    60%{transform:translateX(-7px)}
+    80%{transform:translateX(7px)}
+  }
+  .shake{animation:shake .4s ease;}
+  .loginHead{padding:28px 24px 20px; text-align:center;}
+  .loginTitle{margin:0; font-family:'DM Serif Display',serif; font-size:36px; font-weight:400; color:#fff;}
+  .loginSubtitle{margin-top:8px; font-size:14px; color:var(--proMuted);}
+  .loginBrand{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:16px;
+    padding:8px 16px;
+    background:rgba(34,197,94,.15);
+    border:1px solid rgba(34,197,94,.4);
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    color:rgba(255,255,255,.95);
+  }
+  .loginBrand::before{
+    content:'';
+    width:8px;
+    height:8px;
+    background:#22c55e;
+    border-radius:50%;
+    box-shadow:0 0 10px #22c55e;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:.5;}
+  }
+  .loginBody{padding:0 24px 28px;}
+  .inputWrap{position:relative;}
+  .loginInput{
+    width:100%;
+    padding:14px 48px 14px 16px;
+    border-radius:16px;
+    background:rgba(0,0,0,.25);
+    border:1px solid rgba(255,255,255,.18);
+    color:rgba(255,255,255,.92);
+    font-size:15px;
+    outline:none;
+    transition:all .3s;
+  }
+  .loginInput:focus{border-color:rgba(96,165,250,.65); box-shadow:0 0 0 6px rgba(96,165,250,.16);}
+  .loginInput::placeholder{color:rgba(255,255,255,.5);}
+  .eyeBtn{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+    color:rgba(255,255,255,.7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .eyeBtn:hover{color:rgba(255,255,255,.95);}
+  .eyeBtn svg{width:20px;height:20px;}
+  .loginBtn{
+    width:100%;
+    margin-top:16px;
+    padding:14px 20px;
+    border:1px solid rgba(34,197,94,.4);
+    background:linear-gradient(135deg, rgba(34,197,94,.2), rgba(34,197,94,.12));
+    color:rgba(255,255,255,.95);
+    border-radius:16px;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    transition:all .3s;
+  }
+  .loginBtn:hover{background:linear-gradient(135deg, rgba(34,197,94,.28), rgba(34,197,94,.18)); transform:scale(1.02);}
+  .loginError{
+    margin-top:12px;
+    padding:10px 14px;
+    background:rgba(239,68,68,.15);
+    border:1px solid rgba(239,68,68,.4);
+    border-radius:10px;
+    color:#fca5a5;
+    font-size:13px;
+    text-align:center;
+    display:none;
+  }
+  .loginError.show{display:block;}
+  
+  /* Toggle Switch */
+  .explainToggleRow{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:14px;
+    padding:12px 16px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;
+    direction:rtl;
+  }
+  .toggleLabel{font-size:14px; color:rgba(255,255,255,.85);}
+  .switchLabel{position:relative; width:44px; height:24px; cursor:pointer;}
+  .switchLabel input{opacity:0; width:0; height:0;}
+  .switchTrack{
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,.15);
+    border-radius:999px;
+    transition:background .3s;
+  }
+  .switchLabel input:checked + .switchTrack{background:#22c55e;}
+  .switchTrack::after{
+    content:'';
+    position:absolute;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:white;
+    top:3px;
+    left:3px;
+    transition:transform .3s;
+  }
+  .switchLabel input:checked + .switchTrack::after{transform:translateX(20px);}
+  
+  /* Fade transition */
+  .fadeOut{animation:fadeOut .4s ease forwards;}
+  @keyframes fadeOut{to{opacity:0;visibility:hidden;}}
+  .fadeIn{animation:fadeIn .4s ease forwards;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+  /* Exam Screen Styles */
+  .topline{height:46px; background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center;}
+  .topline .inner{max-width:1200px; margin:0 auto; width:100%; padding:0 14px; color:#444; font-size:14px;}
+  .wrap{max-width:1200px; margin:0 auto; padding:18px 14px 24px;}
+  h1{font-weight:300; margin:8px 0 14px; font-size:44px; color:#3a3a3a; font-family:'DM Serif Display',serif;}
+  @media (max-width: 1100px){ h1{font-size:32px} }
+  .layout{display:grid; grid-template-columns: 170px 1fr 360px; gap:16px; align-items:start;}
+  @media (max-width: 1100px){ .layout{grid-template-columns: 1fr;} }
+
+  .box{background:var(--panel); border:1px solid var(--border);}
+  .qinfo{padding:10px; font-size:13px;}
+  .qinfo .qnum{font-weight:700; margin-bottom:8px;}
+  .qinfo .line{margin:6px 0; color:#444;}
+  .qinfo .flag{margin-top:10px; display:flex; gap:8px; align-items:center; color:#444;}
+
+  .mainBox{padding:0;}
+  .qArea{padding:16px; background:var(--qbg); border:1px solid #cfe3e7; margin:12px;}
+  .qStem{font-weight:700; color:#2f3b44; margin:0 0 10px; line-height:1.5;}
+  .qStem mark.hl{background:var(--hl); padding:0 .2em; border-radius:3px;}
+  .choices{display:grid; gap:10px; margin-top:6px;}
+  .choice{display:flex; gap:10px; align-items:flex-start; font-size:14px; color:#2f3b44; cursor:pointer;}
+  .choice input{margin-top:2px; cursor:pointer;}
+  .choice:hover{color:#0b6aa2;}
+  .clearLink{margin-top:8px; display:inline-block; color:var(--link); text-decoration:none; font-size:14px;}
+  .clearLink:hover{text-decoration:underline;}
+  .essay{margin-top:10px;}
+  textarea{width:100%; min-height:160px; resize:vertical; padding:10px; border:1px solid #cbd5e1; border-radius:4px; font-size:14px; line-height:1.5; font-family:inherit;}
+
+  .scoreRow{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:10px;}
+  input[type="range"]{width:260px; max-width:100%;}
+
+  .navRow{display:flex; justify-content:space-between; gap:10px; padding:12px; border-top:1px solid var(--border); background:#fff; flex-wrap:wrap;}
+  .btn{border:1px solid #bfc5cc; background:var(--btn2); color:#111; padding:10px 14px; border-radius:3px; cursor:pointer; font-size:14px; transition:all .2s;}
+  .btn:hover{background:#dde2e6;}
+  .btn.primary{background:var(--btn); border-color:#0b6aa2; color:var(--btnText);}
+  .btn.primary:hover{background:#0d7bc0;}
+  .btn:disabled{opacity:.5; cursor:not-allowed;}
+
+  .rightBox{padding:12px; display:flex; flex-direction:column; gap:10px; min-width:0;}
+  .rightTitle{font-size:20px; font-weight:300; color:#4a4a4a; margin:4px 0 0;}
+  .navScroll{
+    border:1px solid rgba(0,0,0,.06);
+    padding:8px;
+    background:#fff;
+    overflow:auto;
+    max-height: min(62vh, 560px);
+  }
+  .gridNav{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap:6px;
+    width:100%;
+  }
+  .qbtn{
+    height:32px;
+    min-width:0;
+    border:1px solid #b9b9b9;
+    background:#e9ecef;
+    font-size:13px;
+    cursor:pointer;
+    border-radius:2px;
+    padding:0;
+    display:grid;
+    place-items:center;
+    transition:all .2s;
+  }
+  .qbtn:hover{background:#dde2e6;}
+  .qbtn.answered{background:#6c757d; color:#fff; border-color:#6c757d;}
+  .qbtn.current{outline:2px solid #111; outline-offset:1px;}
+  .rightBottom{display:flex; flex-direction:column; gap:8px;}
+  .finishLink{color:var(--link); cursor:pointer; font-size:14px; display:inline-block;}
+  .finishLink:hover{text-decoration:underline;}
+  .timeLine{font-size:14px; color:#333;}
+  .timeLine b{font-weight:700;}
+  .pill{font-size:12px; color:#444; background:#fff; border:1px solid var(--border); padding:6px 10px; border-radius:999px;}
+
+  /* Explanation Panel */
+  .explainWrap{margin:12px; border:1px solid var(--border); background:#fff; padding:12px; direction:rtl; text-align:right;}
+  .explainHeader{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .explainTitle{font-weight:700; color:#2f3b44;}
+  .explainToggleBtn{
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    border:1px solid var(--link);
+    color:var(--link);
+    background:transparent;
+    font-weight:600;
+    transition:all .2s;
+  }
+  .explainToggleBtn:hover{background:#e7f3fb;}
+  .explainBody{line-height:1.9; font-size:14px; color:#222;}
+  .hint{color:#666; line-height:1.8;}
+  
+  /* Image Box */
+  .qImgBox{margin-bottom:12px; display:none;}
+  .qImgBox img{max-width:100%; border-radius:10px; border:1px solid #cfe3e7; display:block;}
+
+  /* Footer */
+  footer.footerPro{margin-top:18px; padding:18px 14px; background:#fff; border-top:1px solid var(--border);}
+  .footerInner{max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap;}
+  .footerBrand{display:flex; flex-direction:column; gap:4px;}
+  .footerTitle{font-weight:800; font-size:16px; color:#111;}
+  .footerSub{font-size:13px; color:#555;}
+  .footerActions{display:flex; gap:10px; flex-wrap:wrap;}
+  .fBtn{display:flex; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--border); border-radius:10px; text-decoration:none; color:#111; background:#fff; transition:all .2s;}
+  .fBtn:hover{background:#f7f7f7; transform:translateY(-2px);}
+  .ico{width:32px; height:32px; display:grid; place-items:center; border-radius:10px; background:#f1f5f9;}
+  .ico svg{width:20px; height:20px;}
+  .fTxt{display:flex; flex-direction:column; line-height:1.15;}
+  .fLbl{font-size:12px; color:#666;}
+  .fVal{font-size:13px; font-weight:800;}
+
+  /* Analytics Screen */
+  .analyticsStage{
+    min-height:calc(100vh - 46px);
+    background: radial-gradient(1000px 600px at 20% 0%, rgba(99,102,241,.35), transparent 55%),
+                radial-gradient(900px 600px at 95% 10%, rgba(34,197,94,.20), transparent 55%),
+                radial-gradient(900px 700px at 30% 110%, rgba(245,158,11,.18), transparent 55%),
+                linear-gradient(180deg, var(--proBg1), var(--proBg2));
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:24px 14px 44px;
+  }
+  .analyticsCard{
+    width:min(1150px,100%);
+    border:1px solid var(--proStroke);
+    background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+    backdrop-filter:blur(20px);
+    border-radius:22px;
+    box-shadow:0 24px 90px rgba(0,0,0,.45);
+    overflow:hidden;
+    color:var(--proText);
+  }
+  .analyticsHead{padding:24px; text-align:center; border-bottom:1px solid rgba(255,255,255,.12);}
+  .analyticsTitle{margin:0; font-family:'DM Serif Display',serif; font-size:32px; color:#fff;}
+  
+  /* Score Hero */
+  .scoreHero{padding:32px 24px; text-align:center;}
+  .donutWrap{position:relative; width:180px; height:180px; margin:0 auto;}
+  .donutSvg{transform:rotate(-90deg);}
+  .donutBg{fill:none; stroke:rgba(255,255,255,.1); stroke-width:12;}
+  .donutProgress{fill:none; stroke-width:12; stroke-linecap:round; transition:stroke-dashoffset 1.5s ease;}
+  .donutCenter{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;}
+  .donutPct{font-size:42px; font-weight:800; color:#fff;}
+  .donutLabel{font-size:12px; color:var(--proMuted); margin-top:4px;}
+  .scoreInfo{margin-top:20px; display:flex; justify-content:center; gap:24px; flex-wrap:wrap;}
+  .scoreInfoItem{text-align:center;}
+  .scoreInfoVal{font-size:18px; font-weight:700; color:#fff;}
+  .scoreInfoLbl{font-size:12px; color:var(--proMuted); margin-top:2px;}
+  
+  /* KPI Cards */
+  .kpiGrid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:0 24px 24px;}
+  @media(max-width:860px){.kpiGrid{grid-template-columns:repeat(2,1fr);}}
+  .kpiCard{
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.07);
+    border-radius:16px;
+    padding:16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .kpiCard::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+  }
+  .kpiCard.blue::before{background:#3b82f6; box-shadow:0 0 10px #3b82f6;}
+  .kpiCard.purple::before{background:#a855f7; box-shadow:0 0 10px #a855f7;}
+  .kpiCard.red::before{background:#ef4444; box-shadow:0 0 10px #ef4444;}
+  .kpiCard.green::before{background:#22c55e; box-shadow:0 0 10px #22c55e;}
+  .kpiCard.amber::before{background:#f59e0b; box-shadow:0 0 10px #f59e0b;}
+  .kpiLabel{font-size:11px; color:var(--proMuted); text-transform:uppercase; letter-spacing:.5px;}
+  .kpiValue{font-size:26px; font-weight:800; margin-top:6px; color:#fff;}
+  
+  /* Wrong Report Card */
+  .wrongReport{margin:0 24px 24px; padding:20px; border:1px solid rgba(245,158,11,.4); background:rgba(245,158,11,.08); border-radius:16px;}
+  .wrongReportTitle{font-size:16px; font-weight:700; color:#fff; margin-bottom:16px; display:flex; align-items:center; gap:8px;}
+  .wrongList{display:flex; flex-direction:column; gap:10px;}
+  .wrongItem{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 16px;
+    background:rgba(0,0,0,.2);
+    border-radius:10px;
+    font-size:13px;
+  }
+  .wrongItemLeft{display:flex; align-items:center; gap:12px;}
+  .wrongNum{font-weight:700; color:#fff; min-width:30px;}
+  .wrongTopic{color:var(--proMuted);}
+  .wrongItemRight{display:flex; align-items:center; gap:16px; direction:ltr;}
+  .wrongAnswer{font-family:monospace; font-size:13px;}
+  .wrongAnswer.yours{color:#fca5a5;}
+  .wrongAnswer.correct{color:#86efac;}
+  .retryBtn{
+    margin-top:16px;
+    width:100%;
+    padding:12px;
+    border:1px solid rgba(34,197,94,.4);
+    background:rgba(34,197,94,.15);
+    color:#fff;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .retryBtn:hover{background:rgba(34,197,94,.25);}
+  
+  /* Video Box */
+  .videoBox{margin:0 24px 24px; padding:20px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.2); border-radius:16px;}
+  .videoTitle{font-size:14px; font-weight:700; color:#fff; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+  .videoContainer{position:relative;}
+  .videoContainer video{width:100%; border-radius:12px; background:#000;}
+  .videoPlaceholder{
+    padding:40px;
+    text-align:center;
+    color:var(--proMuted);
+    font-size:14px;
+    border:2px dashed rgba(255,255,255,.1);
+    border-radius:12px;
+  }
+  
+  /* Review List */
+  .reviewSection{padding:0 24px 24px;}
+  .reviewFilters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; align-items:center;}
+  .reviewChip{
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.06);
+    color:rgba(255,255,255,.9);
+    font-weight:600;
+    cursor:pointer;
+    font-size:12px;
+    transition:all .2s;
+  }
+  .reviewChip:hover{background:rgba(255,255,255,.1);}
+  .reviewChip.active{border-color:rgba(96,165,250,.55); background:rgba(96,165,250,.16);}
+  .reviewSearch{
+    flex:1;
+    min-width:200px;
+    padding:10px 14px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.25);
+    color:rgba(255,255,255,.92);
+    font-size:13px;
+    outline:none;
+  }
+  .reviewSearch:focus{border-color:rgba(96,165,250,.5);}
+  .reviewSearch::placeholder{color:rgba(255,255,255,.4);}
+  .reviewActions{display:flex; gap:10px; margin-bottom:16px;}
+  .reviewActionBtn{
+    padding:8px 14px;
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08);
+    color:rgba(255,255,255,.9);
+    border-radius:10px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .reviewActionBtn:hover{background:rgba(255,255,255,.12);}
+  .reviewList{display:flex; flex-direction:column; gap:10px;}
+  .reviewItem{
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .reviewItemHead{
+    padding:14px 16px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+    cursor:pointer;
+    user-select:none;
+    transition:background .2s;
+  }
+  .reviewItemHead:hover{background:rgba(255,255,255,.06);}
+  .reviewItemLeft{flex:1;}
+  .reviewNum{font-weight:700; font-size:13px; color:#fff; margin-bottom:4px;}
+  .reviewMeta{font-size:12px; color:var(--proMuted);}
+  .reviewTags{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+  .reviewTag{
+    font-size:11px;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(0,0,0,.25);
+    border:1px solid rgba(255,255,255,.15);
+    color:rgba(255,255,255,.8);
+  }
+  .reviewTag.good{border-color:rgba(34,197,94,.35); color:#86efac;}
+  .reviewTag.bad{border-color:rgba(239,68,68,.35); color:#fca5a5;}
+  .reviewItemBody{
+    padding:16px;
+    border-top:1px solid rgba(255,255,255,.12);
+    display:none;
+  }
+  .reviewItemBody.show{display:block;}
+  .reviewQBlock{background:rgba(0,0,0,.2); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:14px; margin-bottom:12px;}
+  .reviewQBlock .qbTitle{font-weight:700; font-size:12px; color:var(--proMuted); margin-bottom:8px;}
+  .reviewQBlock .qbText{font-size:13px; line-height:1.7; color:rgba(255,255,255,.92);}
+  .reviewQBlock .qbText.rtl{direction:rtl; text-align:right;}
+  .reviewQBlock .qbText.ltr{direction:ltr; text-align:left;}
+  .optList{display:flex; flex-direction:column; gap:8px;}
+  .optRow{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.04);
+    border-radius:10px;
+    padding:12px;
+  }
+  .optRow.good{border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.1);}
+  .optRow.bad{border-color:rgba(239,68,68,.4); background:rgba(239,68,68,.1);}
+  .optRow .optLetter{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:rgba(255,255,255,.1); font-weight:700; font-size:12px; flex-shrink:0;}
+  .optRow .optText{flex:1; font-size:13px; line-height:1.6; direction:ltr; text-align:left; color:rgba(255,255,255,.9);}
+  .optRow .optNote{font-size:11px; opacity:.7; margin-left:8px;}
+  
+  .analyticsActions{display:flex; gap:12px; padding:0 24px 24px; flex-wrap:wrap; justify-content:center;}
+  .analyticsBtn{
+    padding:12px 24px;
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08);
+    color:rgba(255,255,255,.95);
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .analyticsBtn:hover{background:rgba(255,255,255,.12);}
+  .analyticsBtn.primary{border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.15);}
+  .analyticsBtn.primary:hover{background:rgba(34,197,94,.25);}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<footer class="footerPro" id="mainFooter" style="display:none;">
+  <div class="footerInner">
+    <div class="footerBrand">
+      <div class="footerTitle">by Mohamed Salah</div>
+      <div class="footerSub">Contact & Support</div>
+    </div>
+    <div class="footerActions">
+      <a class="fBtn" href="https://wa.me/201121833902" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3C9.37 3 4 8.15 4 14.5c0 2.52.87 4.86 2.36 6.78L5 29l7.02-1.97c1.79.92 3.84 1.47 5.98 1.47 6.63 0 12-5.15 12-11.5S22.63 3 16 3Z" opacity=".18"/><path d="M16 5.4c-5.32 0-9.6 4.1-9.6 9.1 0 2.2.86 4.25 2.35 5.82l-.78 4.03 4.2-1.17c1.48.88 3.2 1.37 4.99 1.37 5.32 0 9.6-4.1 9.6-9.1S21.32 5.4 16 5.4Z" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 11.6c.2-.5.4-.5.6-.5h.5c.16 0 .38-.06.58.4.2.46.66 1.6.72 1.72.06.12.1.28.02.44-.08.16-.12.28-.24.42-.12.14-.25.31-.36.42-.12.12-.24.25-.1.47.14.22.62.98 1.32 1.59.9.78 1.65 1.03 1.88 1.14.22.11.35.1.48-.05.13-.16.55-.62.7-.84.14-.22.28-.18.47-.12.2.06 1.24.57 1.46.67.22.1.36.16.41.24.06.08.06.46-.14.9-.2.43-1.14.84-1.56.9-.38.06-.86.08-1.38-.08-.32-.1-.73-.23-1.25-.45-2.2-.92-3.63-3.08-3.74-3.22-.12-.14-.9-1.19-.9-2.27 0-1.08.56-1.61.76-1.83Z" fill="currentColor"/></svg>
+        </span>
+        <span class="fTxt"><span class="fLbl">WhatsApp</span><span class="fVal">01121833902</span></span>
+      </a>
+      <a class="fBtn" href="https://wa.me/201012575443" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3C9.37 3 4 8.15 4 14.5c0 2.52.87 4.86 2.36 6.78L5 29l7.02-1.97c1.79.92 3.84 1.47 5.98 1.47 6.63 0 12-5.15 12-11.5S22.63 3 16 3Z" opacity=".18"/><path d="M16 5.4c-5.32 0-9.6 4.1-9.6 9.1 0 2.2.86 4.25 2.35 5.82l-.78 4.03 4.2-1.17c1.48.88 3.2 1.37 4.99 1.37 5.32 0 9.6-4.1 9.6-9.1S21.32 5.4 16 5.4Z" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 11.6c.2-.5.4-.5.6-.5h.5c.16 0 .38-.06.58.4.2.46.66 1.6.72 1.72.06.12.1.28.02.44-.08.16-.12.28-.24.42-.12.14-.25.31-.36.42-.12.12-.24.25-.1.47.14.22.62.98 1.32 1.59.9.78 1.65 1.03 1.88 1.14.22.11.35.1.48-.05.13-.16.55-.62.7-.84.14-.22.28-.18.47-.12.2.06 1.24.57 1.46.67.22.1.36.16.41.24.06.08.06.46-.14.9-.2.43-1.14.84-1.56.9-.38.06-.86.08-1.38-.08-.32-.1-.73-.23-1.25-.45-2.2-.92-3.63-3.08-3.74-3.22-.12-.14-.9-1.19-.9-2.27 0-1.08.56-1.61.76-1.83Z" fill="currentColor"/></svg>
+        </span>
+        <span class="fTxt"><span class="fLbl">WhatsApp</span><span class="fVal">01012575443</span></span>
+      </a>
+      <a class="fBtn" href="tel:01012575443">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M11.2 4.8h2.2c.6 0 1 .4 1.1 1l.7 3.3c.1.5-.1 1-.6 1.3l-1.8 1c1.2 2.6 3.3 4.7 5.9 5.9l1-1.8c.3-.5.8-.7 1.3-.6l3.3.7c.6.1 1 .6 1 1.1v2.2c0 .6-.4 1.1-1 1.2-1 .2-2 .3-3 .3-7.8 0-14.1-6.3-14.1-14.1 0-1 .1-2 .3-3 .1-.6.6-1 1.2-1Z" fill="currentColor"/></svg>
+        </span>
+        <span class="fTxt"><span class="fLbl">Call</span><span class="fVal">01012575443</span></span>
+      </a>
+      <a class="fBtn" href="https://www.facebook.com/share/1HKrUWJwqn/" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M18.2 28V18.1h3.3l.5-3.8h-3.8V12c0-1.1.3-1.9 2-1.9h2.1V6.7c-.4 0-1.7-.1-3.2-.1-3.2 0-5.4 2-5.4 5.5v2.3H10.6v3.8h3.1V28h4.5Z" fill="currentColor"/></svg>
+        </span>
+        <span class="fTxt"><span class="fLbl">Facebook</span><span class="fVal">Open Page</span></span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Sound utility
+  const playSound = (filename) => {
+    try {
+      const audio = new Audio(`assets/sounds/${filename}`);
+      audio.volume = 0.65;
+      audio.play().catch(() => {});
+    } catch(e) {}
+  };
+
+  // State
+  let examData = null;
+  let allQuestions = [];
+  const state = {
+    list: [],
+    idx: 0,
+    startedAt: null,
+    examRemaining: 0,
+    locked: {},
+    answers: {},
+    mode: "all",
+    wrongIds: [],
+    showExplanations: true,
+  };
+  let tick = null;
+
+  // Helpers
+  const fmtTime = (s) => {
+    s = Math.max(0, Math.floor(s));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, "0")}`;
+  };
+  const safe = (x) => (x == null ? "" : String(x));
+  const escHtml = (str) => String(str || "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  const highlightStem = (text, terms) => {
+    if (!terms || !terms.length) return escHtml(text);
+    let out = escHtml(text);
+    [...terms].sort((a, b) => b.length - a.length).forEach(t => {
+      const re = new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+      out = out.replace(re, m => `<mark class="hl">${m}</mark>`);
+    });
+    return out;
+  };
+
+  const ensureAnswer = (qid) => {
+    if (!state.answers[qid]) state.answers[qid] = { mcqChoice: null, correct: null, score: 0, essayText: "", essayScore: 0, viewed: false, explainOverride: null };
+    return state.answers[qid];
+  };
+
+  const getMaxEssayPoints = (q) => Math.max(1, (q.expected_points || []).length);
+
+  const scoreMCQ = (q, ans) => {
+    if (!ans.mcqChoice) { ans.correct = false; ans.score = 0; return; }
+    ans.correct = (ans.mcqChoice === q.correct_answer);
+    ans.score = ans.correct ? 1 : 0;
+  };
+
+  const lockQuestion = (q) => { state.locked[q.id] = true; };
+
+  const computeResults = () => {
+    let mcqScore = 0, mcqTotal = 0, essayScore = 0, essayTotal = 0;
+    let wrong = [];
+    for (const q of state.list) {
+      const ans = ensureAnswer(q.id);
+      if (q.question_type === "mcq") {
+        scoreMCQ(q, ans);
+        mcqTotal += 1; mcqScore += (ans.score || 0);
+        if ((ans.score || 0) < 1) wrong.push(q.id);
+      } else {
+        const maxP = getMaxEssayPoints(q);
+        essayTotal += maxP; essayScore += (ans.essayScore || 0);
+        if ((ans.essayScore || 0) < maxP) wrong.push(q.id);
+      }
+    }
+    const total = mcqTotal + essayTotal;
+    const got = mcqScore + essayScore;
+    const pct = total ? Math.round((got / total) * 100) : 0;
+    return { mcqScore, mcqTotal, essayScore, essayTotal, total, got, pct, wrong };
+  };
+
+  const stopExamTimer = () => { if (tick) clearInterval(tick); tick = null; };
+  const startExamTimer = () => {
+    if (tick) clearInterval(tick);
+    tick = setInterval(() => {
+      state.examRemaining -= 1;
+      if (state.examRemaining <= 0) {
+        state.examRemaining = 0;
+        stopExamTimer();
+        finishExam();
+        return;
+      }
+      const tl = document.getElementById("timeLeft");
+      if (tl) tl.textContent = fmtTime(state.examRemaining);
+      const pr = document.getElementById("timeLeftInline");
+      if (pr) pr.textContent = fmtTime(state.examRemaining);
+    }, 1000);
+  };
+
+  const finishExam = () => {
+    stopExamTimer();
+    const res = computeResults();
+    state.wrongIds = res.wrong;
+    if (res.pct >= 50) playSound('submit_pass.mp3');
+    else playSound('submit_fail.mp3');
+    renderAnalytics(res);
+  };
+
+  const retryWrong = () => {
+    const set = new Set(state.wrongIds || []);
+    const list = allQuestions.filter(q => set.has(q.id));
+    if (!list.length) { alert("No wrong questions to retry!"); return; }
+    state.mode = "retry";
+    state.list = list;
+    state.idx = 0;
+    for (const q of list) state.locked[q.id] = false;
+    state.examRemaining = examData.exam.total_time_seconds || 3600;
+    startExamTimer();
+    renderExam();
+  };
+
+  const restartFull = () => {
+    state.mode = "all";
+    state.list = allQuestions;
+    state.idx = 0;
+    state.locked = {};
+    state.answers = {};
+    state.examRemaining = examData.exam.total_time_seconds || 3600;
+    startExamTimer();
+    renderExam();
+  };
+
+  // Login Screen
+  const renderLogin = () => {
+    document.getElementById("app").innerHTML = `
+      <div class="loginStage" id="loginStage">
+        <div class="loginCard" id="loginCard">
+          <div class="loginHead">
+            <div class="loginTitle">${escHtml(examData.exam.title)}</div>
+            <div class="loginSubtitle">${escHtml(examData.exam.subtitle)}</div>
+            <div class="loginBrand">by Mohamed Salah</div>
+          </div>
+          <div class="loginBody">
+            <div class="inputWrap">
+              <input id="pw" class="loginInput" type="password" placeholder="Password" autocomplete="off" />
+              <button class="eyeBtn" id="eyeBtn" title="Show/Hide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="explainToggleRow">
+              <span class="toggleLabel">إظهار الشرح تلقائياً بعد كل سؤال</span>
+              <label class="switchLabel">
+                <input type="checkbox" id="explainToggle" checked />
+                <span class="switchTrack"></span>
+              </label>
+            </div>
+            <button id="loginBtn" class="loginBtn">Start Exam</button>
+            <div class="loginError" id="loginError">Wrong password. Please try again.</div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById("mainFooter").style.display = "none";
+
+    const pw = document.getElementById("pw");
+    const eyeBtn = document.getElementById("eyeBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginCard = document.getElementById("loginCard");
+    const loginError = document.getElementById("loginError");
+
+    eyeBtn.onclick = () => {
+      pw.type = pw.type === "password" ? "text" : "password";
+    };
+
+    const go = () => {
+      if (pw.value.trim() !== examData.exam.password) {
+        pw.value = "";
+        pw.focus();
+        loginError.classList.add("show");
+        loginCard.classList.add("shake");
+        setTimeout(() => loginCard.classList.remove("shake"), 400);
+        return;
+      }
+      loginError.classList.remove("show");
+      state.showExplanations = document.getElementById("explainToggle").checked;
+      playSound('unlock.mp3');
+      document.getElementById("loginStage").classList.add("fadeOut");
+      setTimeout(() => {
+        state.startedAt = Date.now();
+        state.mode = "all";
+        state.list = allQuestions;
+        state.idx = 0;
+        state.locked = {};
+        state.answers = {};
+        state.examRemaining = examData.exam.total_time_seconds || 3600;
+        startExamTimer();
+        renderExam();
+      }, 400);
+    };
+
+    loginBtn.onclick = go;
+    pw.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    setTimeout(() => pw.focus(), 50);
+  };
+
+  // Exam Screen
+  const renderExam = () => {
+    const q = state.list[state.idx];
+    if (!q) return;
+
+    const ans = ensureAnswer(q.id);
+    const isLocked = !!state.locked[q.id];
+    const isMCQ = q.question_type === "mcq";
+    const showCorrection = isMCQ ? (!!ans.mcqChoice || isLocked) : (ans.viewed || isLocked);
+
+    const stem = showCorrection ? highlightStem(safe(q.question_text), q.highlight_terms || []) : escHtml(safe(q.question_text));
+
+    const statusText = (() => {
+      if (isMCQ) return ans.mcqChoice ? "Answer saved" : "Not yet answered";
+      return (ans.essayText && ans.essayText.trim()) ? "Answer saved" : "Not yet answered";
+    })();
+
+    const markedOut = isMCQ ? "Marked out of 1.00" : `Marked out of ${getMaxEssayPoints(q)}.00`;
+
+    // Determine explanation visibility
+    const globalOn = state.showExplanations;
+    const override = ans.explainOverride;
+    const isExplainVisible = (override !== null) ? override : globalOn;
+    const explainBtnLabel = isExplainVisible ? 'إخفاء الشرح' : 'إظهار الشرح';
+    const hasAnswered = showCorrection;
+    const explainText = (hasAnswered && q.explanation_egyptian) ? q.explanation_egyptian : '';
+
+    let interactionHtml = "";
+    if (isMCQ) {
+      const letters = ["A", "B", "C", "D"];
+      interactionHtml = `
+        <div class="choices">
+          ${letters.map(L => {
+            const txt = (q.options && q.options[L]) ? q.options[L] : "";
+            const checked = ans.mcqChoice === L ? "checked" : "";
+            return `
+              <label class="choice">
+                <input type="radio" name="mcq" value="${L}" ${checked} ${isLocked ? "disabled" : ""} />
+                <span><b>${L.toLowerCase()}.</b> ${escHtml(txt)}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+        <a class="clearLink" href="#" id="clearBtn">Clear my choice</a>
+      `;
+    } else {
+      const disabled = isLocked ? "disabled" : "";
+      const maxP = getMaxEssayPoints(q);
+      const canScore = (ans.essayText && ans.essayText.trim());
+      const cur = Math.max(0, Math.min(maxP, ans.essayScore || 0));
+      interactionHtml = `
+        <div class="essay">
+          <textarea id="essayText" placeholder="Type your answer..." ${disabled}>${escHtml(ans.essayText || "")}</textarea>
+          <div class="scoreRow">
+            <button class="btn" id="viewBtn">View model answer</button>
+            <span class="pill">Max: <b>${maxP}</b></span>
+            <span class="pill">Your points: <b id="essayScoreVal">${cur}</b></span>
+            <input id="essayRange" type="range" min="0" max="${maxP}" step="1" value="${cur}" ${canScore ? "" : "disabled"} />
+          </div>
+        </div>
+      `;
+    }
+
+    const isLast = (state.idx === state.list.length - 1);
+
+    const navButtons = state.list.map((qq, i) => {
+      const a = ensureAnswer(qq.id);
+      const answered = (qq.question_type === "mcq") ? !!a.mcqChoice : !!(a.essayText && a.essayText.trim());
+      const cls = `qbtn ${answered ? "answered" : ""} ${i === state.idx ? "current" : ""}`;
+      return `<button class="${cls}" data-i="${i}">${i + 1}</button>`;
+    }).join("");
+
+    document.getElementById("app").innerHTML = `
+      <div class="topline"><div class="inner">${escHtml(examData.exam.title)}</div></div>
+      <div class="wrap">
+        <h1>${escHtml(examData.exam.title)}</h1>
+        <div class="layout">
+          <div class="box">
+            <div class="qinfo">
+              <div class="qnum">Question ${state.idx + 1}</div>
+              <div class="line">${statusText}</div>
+              <div class="line">${markedOut}</div>
+              <div class="flag">
+                <input type="checkbox" id="flag" />
+                <label for="flag">Flag question</label>
+              </div>
+            </div>
+          </div>
+          <div class="box mainBox">
+            <div class="qArea">
+              <div class="qImgBox" id="qImgBox">
+                <img src="" id="qImg" alt="Question image" />
+              </div>
+              <div class="qStem">${stem}</div>
+              ${interactionHtml}
+            </div>
+            <div class="explainWrap">
+              <div class="explainHeader">
+                <div class="explainTitle">الشرح</div>
+                <button class="explainToggleBtn" id="explainBtn">${explainBtnLabel}</button>
+              </div>
+              <div class="explainBody" id="explainBody" style="display:${isExplainVisible && explainText ? 'block' : 'none'}">
+                ${explainText ? explainText : `<span class="hint">${isMCQ ? 'اختار إجابة الأول.' : 'اكتب إجابتك الأول.'}</span>`}
+              </div>
+            </div>
+            <div class="navRow">
+              <button class="btn" id="prevBtn" ${state.idx === 0 ? "disabled" : ""}>Previous page</button>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <span class="pill">Lecture: ${escHtml(q.lecture_name || "")}</span>
+                <span class="pill">Page/Slide: ${escHtml(String(q.page_number || ""))}</span>
+                <span class="pill">Time left: <b id="timeLeftInline">${fmtTime(state.examRemaining)}</b></span>
+                <button class="btn primary" id="lockBtn" ${(isMCQ && !ans.mcqChoice) ? "disabled" : ""}>${isLast ? "Finish attempt ..." : "Next page"}</button>
+              </div>
+            </div>
+          </div>
+          <div class="box">
+            <div class="rightBox">
+              <div class="rightTitle">Quiz navigation</div>
+              <div class="navScroll">
+                <div class="gridNav">${navButtons}</div>
+              </div>
+              <div class="rightBottom">
+                <div class="finishLink" id="finishLink">Finish attempt ...</div>
+                <div class="timeLine">Time left <b id="timeLeft">${fmtTime(state.examRemaining)}</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById("mainFooter").style.display = "block";
+
+    // Load image if exists
+    const imgBox = document.getElementById("qImgBox");
+    const imgEl = document.getElementById("qImg");
+    if (q.image) {
+      const imgSrc = `assets/images/${q.id}.png`;
+      const img = new Image();
+      img.onload = () => { imgBox.style.display = 'block'; imgEl.src = imgSrc; };
+      img.onerror = () => { imgBox.style.display = 'none'; };
+      img.src = imgSrc;
+    }
+
+    // Navigation buttons
+    document.querySelectorAll(".qbtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = parseInt(btn.getAttribute("data-i"), 10);
+        if (!Number.isNaN(i)) { state.idx = i; renderExam(); }
+      });
+    });
+
+    document.getElementById("finishLink").onclick = () => {
+      if (confirm("Finish attempt now?")) finishExam();
+    };
+
+    document.getElementById("prevBtn").onclick = () => {
+      if (state.idx > 0) { state.idx -= 1; renderExam(); }
+    };
+
+    document.getElementById("lockBtn").onclick = () => {
+      if (isMCQ) {
+        if (!ans.mcqChoice) return;
+        scoreMCQ(q, ans);
+      } else {
+        const maxP = getMaxEssayPoints(q);
+        if (!ans.essayText || !ans.essayText.trim()) ans.essayScore = 0;
+        ans.essayScore = Math.max(0, Math.min(maxP, ans.essayScore || 0));
+      }
+      lockQuestion(q);
+      if (isLast) finishExam();
+      else { state.idx += 1; renderExam(); }
+    };
+
+    // Explanation toggle
+    const explainBtn = document.getElementById("explainBtn");
+    const explainBody = document.getElementById("explainBody");
+    if (explainBtn && explainBody) {
+      explainBtn.addEventListener("click", () => {
+        const currentlyVisible = explainBody.style.display !== 'none';
+        ans.explainOverride = !currentlyVisible;
+        explainBody.style.display = currentlyVisible ? 'none' : 'block';
+        explainBtn.textContent = currentlyVisible ? 'إظهار الشرح' : 'إخفاء الشرح';
+      });
+    }
+
+    if (isMCQ) {
+      document.querySelectorAll('input[name="mcq"]').forEach(r => {
+        r.addEventListener("change", () => {
+          if (isLocked) return;
+          ans.mcqChoice = r.value;
+          scoreMCQ(q, ans);
+          if (ans.correct) playSound('correct.mp3');
+          else playSound('wrong.mp3');
+          renderExam();
+        });
+      });
+      document.getElementById("clearBtn").onclick = (e) => {
+        e.preventDefault();
+        ans.mcqChoice = null; ans.correct = null; ans.score = 0;
+        state.locked[q.id] = false;
+        renderExam();
+      };
+    } else {
+      const ta = document.getElementById("essayText");
+      const rng = document.getElementById("essayRange");
+      const val = document.getElementById("essayScoreVal");
+      const maxP = getMaxEssayPoints(q);
+
+      if (ta) ta.addEventListener("input", () => {
+        ans.essayText = ta.value;
+        if (!ans.essayText || !ans.essayText.trim()) {
+          ans.essayScore = 0;
+          if (rng) { rng.disabled = true; rng.value = 0; }
+          if (val) val.textContent = "0";
+        } else {
+          if (rng) rng.disabled = false;
+        }
+      });
+
+      if (rng) rng.addEventListener("input", () => {
+        ans.essayScore = parseInt(rng.value || "0", 10) || 0;
+        ans.essayScore = Math.max(0, Math.min(maxP, ans.essayScore));
+        if (val) val.textContent = String(ans.essayScore);
+      });
+
+      const viewBtn = document.getElementById("viewBtn");
+      if (viewBtn) viewBtn.onclick = () => { ans.viewed = true; renderExam(); };
+    }
+  };
+
+  // Analytics Screen
+  const renderAnalytics = (res) => {
+    const durationSec = state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : 0;
+    const circumference = 2 * Math.PI * 80;
+    const strokeDashoffset = circumference - (res.pct / 100) * circumference;
+    
+    let donutColor = '#ef4444';
+    if (res.pct >= 75) donutColor = '#22c55e';
+    else if (res.pct >= 50) donutColor = '#f59e0b';
+
+    // Wrong report
+    let wrongReportHtml = '';
+    if (res.wrong && res.wrong.length > 0) {
+      const wrongItems = res.wrong.map(wid => {
+        const q = allQuestions.find(x => x.id === wid);
+        if (!q) return '';
+        const ans = ensureAnswer(wid);
+        const isMCQ = q.question_type === 'mcq';
+        let answerLine = '';
+        if (isMCQ) {
+          const yourAns = ans.mcqChoice || '—';
+          const correctAns = q.correct_answer;
+          answerLine = `<span class="wrongAnswer yours">اخترت: ${yourAns}</span><span style="color:var(--proMuted)">|</span><span class="wrongAnswer correct">الصح: ${correctAns}</span>`;
+        } else {
+          answerLine = `<span class="wrongAnswer" style="color:#fca5a5;">إجابة غير مكتملة</span>`;
+        }
+        return `
+          <div class="wrongItem">
+            <div class="wrongItemLeft">
+              <span class="wrongNum">#${q.sequential_number}</span>
+              <span class="wrongTopic">${escHtml(q.topic || '')}</span>
+            </div>
+            <div class="wrongItemRight">${answerLine}</div>
+          </div>
+        `;
+      }).join('');
+      
+      wrongReportHtml = `
+        <div class="wrongReport">
+          <div class="wrongReportTitle">📋 تقرير الأسئلة الخاطئة — راجعها قبل ما تعيد!</div>
+          <div class="wrongList">${wrongItems}</div>
+          <button class="retryBtn" id="retryBtn">Retry Wrong Only</button>
+        </div>
+      `;
+    }
+
+    // Video box
+    const videoFile = examData.exam.video_file;
+    const videoHtml = `
+      <div class="videoBox">
+        <div class="videoTitle">🎬 فيديو الشرح</div>
+        <div class="videoContainer">
+          <video id="lectureVideo" controls preload="metadata" style="width:100%; border-radius:12px; background:#000; ${videoFile ? '' : 'display:none;'}">
+            <source src="${videoFile ? `assets/videos/${videoFile}` : ''}" type="video/mp4" />
+            متصفحك لا يدعم تشغيل الفيديو
+          </video>
+          <div id="videoPlaceholder" class="videoPlaceholder" style="${videoFile ? 'display:none;' : ''}">
+            📂 لا يوجد فيديو — ضع ملف .mp4 في مجلد assets/videos/
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Review list
+    const reviewItems = allQuestions.map(q => {
+      const ans = ensureAnswer(q.id);
+      const isMCQ = q.question_type === 'mcq';
+      const maxP = isMCQ ? 1 : getMaxEssayPoints(q);
+      if (isMCQ) scoreMCQ(q, ans);
+      const got = isMCQ ? (ans.score || 0) : (ans.essayScore || 0);
+      const isFull = got >= maxP;
+      const stem = highlightStem(safe(q.question_text), q.highlight_terms || []);
+
+      let opts = '';
+      if (isMCQ) {
+        const letters = ['A', 'B', 'C', 'D'];
+        opts = `<div class="optList">${letters.map(L => {
+          const txt = (q.options && q.options[L]) ? q.options[L] : '';
+          const picked = ans.mcqChoice === L;
+          const isCorrect = q.correct_answer === L;
+          const cls = 'optRow ' + (isCorrect ? 'good' : (picked && !isCorrect ? 'bad' : ''));
+          const note = picked ? (isCorrect ? '(Your choice ✓)' : '(Your choice ✗)') : (isCorrect ? '(Correct)' : '');
+          return `<div class="${cls}"><div class="optLetter">${L}</div><div class="optText">${escHtml(txt)}<span class="optNote">${note}</span></div></div>`;
+        }).join('')}</div>`;
+      } else {
+        const expPts = (q.expected_points || []).map(p => `• ${escHtml(p)}`).join('<br/>');
+        opts = `
+          <div class="reviewQBlock"><div class="qbTitle">Your answer (Essay)</div><div class="qbText ltr">${ans.essayText && ans.essayText.trim() ? escHtml(ans.essayText) : '<span style="opacity:.6;">Empty → 0</span>'}</div></div>
+          <div class="reviewQBlock"><div class="qbTitle">Expected points</div><div class="qbText rtl">${expPts || '<span style="opacity:.6;">—</span>'}</div></div>
+        `;
+      }
+
+      const expl = q.explanation_egyptian || '<span style="opacity:.6;">—</span>';
+
+      return `
+        <div class="reviewItem" data-type="${q.question_type}" data-full="${isFull ? '1' : '0'}">
+          <div class="reviewItemHead">
+            <div class="reviewItemLeft">
+              <div class="reviewNum">#${q.sequential_number} • ${escHtml(q.topic || '')}</div>
+              <div class="reviewMeta">Lecture: ${escHtml(q.lecture_name || '')} • Page: ${escHtml(String(q.page_number || ''))}</div>
+            </div>
+            <div class="reviewTags">
+              <span class="reviewTag">${q.question_type.toUpperCase()}</span>
+              <span class="reviewTag">${got}/${maxP}</span>
+              <span class="reviewTag ${isFull ? 'good' : 'bad'}">${isFull ? '✓ Full' : '✗ Not full'}</span>
+            </div>
+          </div>
+          <div class="reviewItemBody ${isFull ? '' : 'show'}">
+            <div class="reviewQBlock"><div class="qbTitle">Question</div><div class="qbText ltr">${stem}</div></div>
+            ${opts}
+            <div class="reviewQBlock"><div class="qbTitle">Explanation</div><div class="qbText rtl">${expl}</div></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById("app").innerHTML = `
+      <div class="analyticsStage">
+        <div class="analyticsCard">
+          <div class="analyticsHead">
+            <div class="analyticsTitle">Final Analytics</div>
+          </div>
+          
+          <div class="scoreHero">
+            <div class="donutWrap">
+              <svg class="donutSvg" width="180" height="180" viewBox="0 0 180 180">
+                <circle class="donutBg" cx="90" cy="90" r="80"/>
+                <circle class="donutProgress" cx="90" cy="90" r="80" 
+                  stroke="${donutColor}" 
+                  stroke-dasharray="${circumference}" 
+                  stroke-dashoffset="${strokeDashoffset}"
+                  style="filter:drop-shadow(0 0 8px ${donutColor});"/>
+              </svg>
+              <div class="donutCenter">
+                <div class="donutPct">${res.pct}%</div>
+                <div class="donutLabel">Score</div>
+              </div>
+            </div>
+            <div class="scoreInfo">
+              <div class="scoreInfoItem"><div class="scoreInfoVal">${res.got}/${res.total}</div><div class="scoreInfoLbl">Points</div></div>
+              <div class="scoreInfoItem"><div class="scoreInfoVal">${fmtTime(durationSec)}</div><div class="scoreInfoLbl">Time Used</div></div>
+            </div>
+          </div>
+
+          <div class="kpiGrid">
+            <div class="kpiCard blue"><div class="kpiLabel">MCQ Score</div><div class="kpiValue">${res.mcqScore}/${res.mcqTotal}</div></div>
+            <div class="kpiCard purple"><div class="kpiLabel">Essay Score</div><div class="kpiValue">${res.essayScore}/${res.essayTotal}</div></div>
+            <div class="kpiCard ${res.wrong.length ? 'red' : 'green'}"><div class="kpiLabel">Wrong Count</div><div class="kpiValue">${res.wrong.length}</div></div>
+            <div class="kpiCard amber"><div class="kpiLabel">Time Left</div><div class="kpiValue">${fmtTime(state.examRemaining)}</div></div>
+          </div>
+
+          ${wrongReportHtml}
+          ${videoHtml}
+
+          <div class="reviewSection">
+            <div class="reviewActions">
+              <button class="reviewActionBtn" id="expandAllBtn">Expand all</button>
+              <button class="reviewActionBtn" id="collapseAllBtn">Collapse all</button>
+            </div>
+            <div class="reviewFilters">
+              <button class="reviewChip active" data-filter="all">All</button>
+              <button class="reviewChip" data-filter="notfull">Wrong/Not full</button>
+              <button class="reviewChip" data-filter="full">Full</button>
+              <button class="reviewChip" data-filter="mcq">MCQ</button>
+              <button class="reviewChip" data-filter="essay">Essay</button>
+              <input class="reviewSearch" id="reviewSearch" placeholder="Search questions..." />
+            </div>
+            <div class="reviewList" id="reviewList">${reviewItems}</div>
+          </div>
+
+          <div class="analyticsActions">
+            <button class="analyticsBtn" id="restartBtn">Restart full exam</button>
+            ${res.wrong.length ? '<button class="analyticsBtn primary" id="retryWrongBtn">Retry wrong only</button>' : ''}
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById("mainFooter").style.display = "block";
+
+    // Video loading
+    if (videoFile) {
+      const video = document.getElementById('lectureVideo');
+      video.load();
+    }
+
+    // Review interactions
+    const items = Array.from(document.querySelectorAll('.reviewItem'));
+    items.forEach(item => {
+      const head = item.querySelector('.reviewItemHead');
+      const body = item.querySelector('.reviewItemBody');
+      head.onclick = () => body.classList.toggle('show');
+    });
+
+    document.getElementById('expandAllBtn').onclick = () => items.forEach(i => i.querySelector('.reviewItemBody').classList.add('show'));
+    document.getElementById('collapseAllBtn').onclick = () => items.forEach(i => i.querySelector('.reviewItemBody').classList.remove('show'));
+
+    const chips = Array.from(document.querySelectorAll('.reviewChip'));
+    const search = document.getElementById('reviewSearch');
+    const applyFilter = () => {
+      const active = chips.find(c => c.classList.contains('active'))?.getAttribute('data-filter') || 'all';
+      const q = (search.value || '').trim().toLowerCase();
+      items.forEach(item => {
+        const type = item.getAttribute('data-type');
+        const full = item.getAttribute('data-full') === '1';
+        let ok = true;
+        if (active === 'notfull') ok = !full;
+        else if (active === 'full') ok = full;
+        else if (active === 'mcq') ok = (type === 'mcq');
+        else if (active === 'essay') ok = (type === 'essay');
+        if (ok && q) ok = item.innerText.toLowerCase().includes(q);
+        item.style.display = ok ? '' : 'none';
+      });
+    };
+    chips.forEach(ch => ch.onclick = () => { chips.forEach(x => x.classList.remove('active')); ch.classList.add('active'); applyFilter(); });
+    search.addEventListener('input', applyFilter);
+
+    document.getElementById('restartBtn').onclick = restartFull;
+    const retryBtn = document.getElementById('retryBtn') || document.getElementById('retryWrongBtn');
+    if (retryBtn) retryBtn.onclick = retryWrong;
+  };
+
+  // Initialize
+  fetch('questions.json')
+    .then(r => r.json())
+    .then(data => {
+      examData = data;
+      allQuestions = [...data.questions];
+      // Sort: MCQs first, then essays, both by sequential_number
+      const mcqs = allQuestions.filter(q => q.question_type === 'mcq');
+      const essays = allQuestions.filter(q => q.question_type === 'essay');
+      mcqs.sort((a, b) => (a.sequential_number || 0) - (b.sequential_number || 0));
+      essays.sort((a, b) => (a.sequential_number || 0) - (b.sequential_number || 0));
+      allQuestions = [...mcqs, ...essays];
+      renderLogin();
+    })
+    .catch(() => {
+      document.getElementById('app').innerHTML = '<div style="color:red;padding:40px;text-align:center;font-family:sans-serif;"><h2>⚠️ Error</h2><p>لم يتم تحميل questions.json — تأكد من وجود الملف</p></div>';
+    });
+})();
+</script>
+</body>
+</html>
